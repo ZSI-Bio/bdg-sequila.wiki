@@ -72,3 +72,24 @@ Time taken: 48808 ms
 ```
 
 Array of arrays
+```scala
+spark.time{
+      println ("Array of arrays creation - heap")
+    val subArraySize=10000
+    val l2 = new Array[Array[Short]](size/subArraySize)
+    for(i<-0 to  size - 1){
+
+      val outerIndex = i / subArraySize
+      val innerIndex = i - (subArraySize*outerIndex)
+      if(l2(outerIndex) == null) l2(outerIndex) = new Array[Short](subArraySize)
+
+        l2(outerIndex)(innerIndex) = 1.toShort
+      }
+
+    }
+```
+
+```bash
+Array of arrays creation - heap
+Time taken: 463 ms
+```
