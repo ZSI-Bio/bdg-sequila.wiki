@@ -9,7 +9,6 @@
 ```scala
 
  spark.time{
-      var ind = 0
       println ("Array creation - heap")
       val l2 = new Array[Short](size)
       for(i<-0 to  size - 1){
@@ -26,7 +25,6 @@ Time taken: 169 ms
 ```scala
 
  spark.time{
-      var ind = 0
       println ("Array creation - heap")
       val l2 = new Array[Int](size)
       for(i<-0 to  size - 1){
@@ -43,7 +41,6 @@ Time taken: 265 ms
 ```scala
 
  spark.time{
-      var ind = 0
       println ("Array creation - heap")
       val l2 = new Array[Long](size)
       for(i<-0 to  size - 1){
@@ -57,3 +54,21 @@ Time taken: 475 ms
 ```
 
 ### Data structs
+
+Tuples
+```
+ spark.time{
+
+      println ("Array creation - heap")
+      val l2 = new Array[Tuple1[Short]](size)
+      for(i<-0 to  size - 1){
+         l2(i) = Tuple1(1.toShort)
+      }
+}
+```
+```bash
+Array creation - heap
+Time taken: 48808 ms
+```
+
+Array of arrays
