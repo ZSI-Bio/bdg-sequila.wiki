@@ -1,0 +1,29 @@
+# Using SeQuiLa SQL
+```bash
+export HADOOP_CONF_DIR=/etc/hadoop/conf
+cd /data/local/opt/spark-2.2.1-bin-hadoop2.7/bin
+./spark-shell --master=yarn-client --driver-memory=4g --executor-memory=4g --num-executors=40 --jars /data/local/projects/git/forks/agaszmurlo/bdg-sequila/target/scala-2.11/bdg-sequila-assembly-0.4-SNAPSHOT.jar -v
+
+```
+
+## Exome
+```scala
+import org.apache.spark.sql.SequilaSession
+import org.biodatageeks.utils.{SequilaRegister, UDFRegister}
+
+val ss = SequilaSession(spark)
+/*inject bdg-granges strategy*/
+SequilaRegister.register(ss)
+
+ss.sql("""
+CREATE TABLE reads_exome USING org.biodatageeks.datasources.BAM.BAMDataSource OPTIONS(path '/data/granges/NA12878.ga2.exome.maq.recal.bam')""")
+
+ss.sql("select count(*) from bdg_coverage('reads_exome','NA12878')")
+```
+
+
+## Genome
+```scala
+/data/granges/NA12878.hiseq.wgs.bwa.recal.bam
+
+```
