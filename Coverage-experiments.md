@@ -18,12 +18,18 @@ SequilaRegister.register(ss)
 ss.sql("""
 CREATE TABLE reads_exome USING org.biodatageeks.datasources.BAM.BAMDataSource OPTIONS(path '/data/granges/NA12878.ga2.exome.maq.recal.bam')""")
 
-ss.sql("select count(*) from bdg_coverage('reads_exome','NA12878')")
+spark.time{
+ss.sql("select * from bdg_coverage('reads_exome','NA12878.ga2.exome')").count }
 ```
 
 
 ## Genome
 ```scala
-/data/granges/NA12878.hiseq.wgs.bwa.recal.bam
+
+ss.sql("""
+CREATE TABLE reads_genome USING org.biodatageeks.datasources.BAM.BAMDataSource OPTIONS(path '/data/granges/NA12878.hiseq.wgs.bwa.recal.bam')""")
+
+spark.time{
+ss.sql("select * from bdg_coverage('reads_genome','NA12878.hiseq')").count }
 
 ```
