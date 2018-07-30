@@ -35,6 +35,6 @@ ss.sql("""
 CREATE TABLE reads_genome USING org.biodatageeks.datasources.BAM.BAMDataSource OPTIONS(path '/data/granges/NA12878.hiseq.wgs.bwa.recal.bam')""")
 
 spark.time{
-ss.sql("select * from bdg_coverage('reads_genome','NA12878.hiseq')").count }
+ss.sql("select * from bdg_coverage('reads_genome','NA12878.hiseq','bdg')").count }
 
 ```
