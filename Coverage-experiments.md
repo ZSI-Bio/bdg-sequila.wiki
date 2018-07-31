@@ -25,7 +25,14 @@ ss.sql("select * from bdg_coverage('reads_exome','NA12878.ga2.exome','bdg')").co
 spark.time{
 ss.sql("select * from bdg_coverage('reads_exome','NA12878.ga2.exome','mosdepth')").count 
 }
+
+spark.time{
+ss.sql("create table cov_ex stored as parquet as select * from bdg_coverage('reads_exome','NA12878.ga2.exome','bdg')")
+}
+
+
 ```
+
 
 
 ## Genome
