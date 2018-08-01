@@ -2,7 +2,7 @@
 ```bash
 export HADOOP_CONF_DIR=/etc/hadoop/conf
 cd /data/local/opt/spark-2.2.1-bin-hadoop2.7/bin
-./spark-shell --master=yarn-client --driver-memory=4g --executor-memory=4g --num-executors=40 --jars /data/local/projects/git/forks/agaszmurlo/bdg-sequila/target/scala-2.11/bdg-sequila-assembly-0.4.1-SNAPSHOT.jar -v
+./spark-shell --master=yarn-client --driver-memory=4g --executor-memory=4g --num-executors=40 --jars /data/local/projects/git/forks/bdg-sequila/target/scala-2.11/bdg-sequila-assembly-0.4.1-SNAPSHOT.jar -v
 
 ```
 
