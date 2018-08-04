@@ -2,7 +2,7 @@
 ```bash
 export HADOOP_CONF_DIR=/etc/hadoop/conf
 cd /data/local/opt/spark-2.2.1-bin-hadoop2.7/bin
-./spark-shell --master=yarn-client --driver-memory=4g --executor-memory=4g --num-executors=40 --jars /data/local/projects/git/forks/bdg-sequila/target/scala-2.11/bdg-sequila-assembly-0.4.1-SNAPSHOT.jar -v
+./spark-shell --master=yarn-client --driver-memory=4g --executor-memory=4g --num-executors=40 --packages org.biodatageeks:bdg-sequila_2.11:0.4.1-SNAPSHOT --repositories https://zsibio.ii.pw.edu.pl/nexus/repository/maven-snapshots/ -v
 
 ```
 
@@ -15,12 +15,21 @@ val ss = SequilaSession(spark)
 /*inject bdg-granges strategy*/
 SequilaRegister.register(ss)
 
+
 ss.sql("""
 CREATE TABLE reads_exome USING org.biodatageeks.datasources.BAM.BAMDataSource OPTIONS(path '/data/granges/NA12878.ga2.exome.maq.recal.bam')""")
+
+
+//builtin
+ss.sqlContext.setConf("spark.biodatageeks.bam.useGKLInflate","false")
 
 spark.time{
 ss.sql("select * from bdg_coverage('reads_exome','NA12878.ga2.exome','bdg')").count 
 }
+
+//builtin
+ss.sqlContext.setConf("spark.biodatageeks.bam.useGKLInflate","true")
+
 
 spark.time{
 ss.sql("select * from bdg_coverage('reads_exome','NA12878.ga2.exome','mosdepth')").count 
