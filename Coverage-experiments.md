@@ -27,7 +27,7 @@ spark.time{
 ss.sql("select * from bdg_coverage('reads_exome','NA12878.ga2.exome','bdg')").count 
 }
 
-//builtin
+//gkl
 ss.sqlContext.setConf("spark.biodatageeks.bam.useGKLInflate","true")
 
 
