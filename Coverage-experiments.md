@@ -22,6 +22,8 @@ CREATE TABLE reads_exome USING org.biodatageeks.datasources.BAM.BAMDataSource OP
 
 //builtin
 ss.sqlContext.setConf("spark.biodatageeks.bam.useGKLInflate","false")
+ss.sqlContext.setConf("spark.biodatageeks.bam.useSparkBAM","false")
+
 
 spark.time{
 ss.sql("select * from bdg_coverage('reads_exome','NA12878.ga2.exome','bdg')").count 
@@ -29,7 +31,7 @@ ss.sql("select * from bdg_coverage('reads_exome','NA12878.ga2.exome','bdg')").co
 
 //gkl
 ss.sqlContext.setConf("spark.biodatageeks.bam.useGKLInflate","true")
-
+ss.sqlContext.setConf("spark.biodatageeks.bam.useSparkBAM","true")
 
 spark.time{
 ss.sql("select * from bdg_coverage('reads_exome','NA12878.ga2.exome','mosdepth')").count 
