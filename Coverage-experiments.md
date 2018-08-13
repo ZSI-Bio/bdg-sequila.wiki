@@ -2,11 +2,17 @@
 ```bash
 
 #cluster
+#cleanup
+rm -rf ~/.ivy2/cache/org.biodatageeks/bdg-sequila_2.11/*
+rm -rf ~/.ivy2/jars/org.biodatageeks_bdg-sequila_2.11*
 export HADOOP_CONF_DIR=/etc/hadoop/conf
 cd /data/local/opt/spark-2.2.1-bin-hadoop2.7/bin
 ./spark-shell --master=yarn-client --driver-memory=4g --executor-memory=4g --num-executors=40 --packages org.biodatageeks:bdg-sequila_2.11:0.4.1-SNAPSHOT --repositories https://zsibio.ii.pw.edu.pl/nexus/repository/maven-snapshots/ -v
 
 #local testing
+#cleanup
+rm -rf ~/.ivy2/cache/org.biodatageeks/bdg-sequila_2.11/*
+rm -rf ~/.ivy2/jars/org.biodatageeks_bdg-sequila_2.11*
 spark-shell --master=local[2] --driver-memory=4g --packages org.biodatageeks:bdg-sequila_2.11:0.4.1-SNAPSHOT --repositories https://zsibio.ii.pw.edu.pl/nexus/repository/maven-snapshots/ -v
 ```
 
