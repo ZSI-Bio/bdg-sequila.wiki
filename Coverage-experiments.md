@@ -36,7 +36,7 @@ ss.sqlContext.setConf("spark.biodatageeks.bam.useSparkBAM","false")
 
 
 spark.time{
-ss.sql("select * from bdg_coverage('reads_exome','NA12878.ga2.exome','bdg')").count 
+ss.sql("select * from bdg_coverage('reads_exome','NA12878.ga2.exome','bdg','blocks')").count 
 }
 
 //gkl
@@ -48,7 +48,7 @@ ss.sql("select * from bdg_coverage('reads_exome','NA12878.ga2.exome','mosdepth')
 }
 
 spark.time{
-ss.sql("create table cov_ex stored as parquet as select * from bdg_coverage('reads_exome','NA12878.ga2.exome','bdg')")
+ss.sql("create table cov_ex stored as parquet as select * from bdg_coverage('reads_exome','NA12878.ga2.exome','bdg','blocks')")
 }
 
 
