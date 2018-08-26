@@ -4,6 +4,15 @@
 #1th
 time docker run --rm -v /data/samples/NA12878:/tmp  ernfrid/mosdepth:0.2.3 sh -c "cd /tmp && mosdepth mosdepth_ /tmp/NA12878.hiseq.wgs.bwa.recal.bam"
 
+###exome
+1th
+time docker run --rm -v /data/samples/NA12878:/tmp  ernfrid/mosdepth:0.2.3 sh -c "cd /tmp && mosdepth mosdepth_ /tmp/NA12878.ga2.exome.maq.recal.bam"
+[E::bam_read1] CIGAR and query sequence lengths differ for 61DC0AAXX100127:8:86:1139:20666
+[hts-nim] error in bam.queri
+
+real    4m50.040s
+user    0m0.036s
+sys     0m0.016s
 
 ```
 
