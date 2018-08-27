@@ -27,4 +27,11 @@ mwiewiorka@cdh00:/data/samples/NA12878$ time samtools depth NA12878.ga2.exome.ma
 real    13m4.456s
 user    12m42.408s
 sys     0m19.660s
+
+###genome
+mwiewiorka@cdh00:/data/samples/NA12878$ time samtools depth NA12878.hiseq.wgs.bwa.recal.bam > NA12878.hiseq.wgs.bwa.recal.depth
+
+real    138m58.070s
+user    131m3.484s
+sys     5m30.712s
 ```
