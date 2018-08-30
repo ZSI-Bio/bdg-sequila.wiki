@@ -1,6 +1,5 @@
-Welcome to the bdg-sequila wiki!
 
-
+Background
 * [Tools performance comparison](https://github.com/ZSI-Bio/bdg-sequila/wiki/Coverage---comparisons)
 
 How to?
