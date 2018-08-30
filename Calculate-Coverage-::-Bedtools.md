@@ -23,16 +23,20 @@ calc_cov.sh  fastq  hisat  star  star1  star_bardzo_ograniczone  star_mniej_ogra
 3. Run calc_cov.sh
 ```bash
 ./calc_cov.sh
-Calculating coverage for star_najbardziej_ograniczone/sample_07Aligned.sortedByCoord.out.bam.
-Output: coverage/sample_07Aligned.sortedByCoord.out.bed. Time taken: 7 s.
-Calculating coverage for star_najbardziej_ograniczone/sample_19Aligned.sortedByCoord.out.bam.
-Output: coverage/sample_19Aligned.sortedByCoord.out.bed. Time taken: 7 s.
-Calculating coverage for star_najbardziej_ograniczone/sample_14Aligned.sortedByCoord.out.bam.
-Output: coverage/sample_14Aligned.sortedByCoord.out.bed. Time taken: 7 s.
-Calculating coverage for star_najbardziej_ograniczone/sample_09Aligned.sortedByCoord.out.bam.
-Output: coverage/sample_09Aligned.sortedByCoord.out.bed. Time taken: 7 s.
+Calculating coverage for star_najbardziej_ograniczone/sample_01Aligned.sortedByCoord.out.bam.
+Output: coverage/star_najbardziej_ograniczone/sample_01Aligned.sortedByCoord.out.bed. Time taken: 16 s.
+Calculating coverage for star_najbardziej_ograniczone/sample_02Aligned.sortedByCoord.out.bam.
+Output: coverage/star_najbardziej_ograniczone/sample_02Aligned.sortedByCoord.out.bed. Time taken: 12 s.
 Calculating coverage for star_najbardziej_ograniczone/sample_03Aligned.sortedByCoord.out.bam.
-Output: coverage/sample_03Aligned.sortedByCoord.out.bed. Time taken: 7 s.
+Output: coverage/star_najbardziej_ograniczone/sample_03Aligned.sortedByCoord.out.bed. Time taken: 13 s.
+Calculating coverage for star_najbardziej_ograniczone/sample_04Aligned.sortedByCoord.out.bam.
+Output: coverage/star_najbardziej_ograniczone/sample_04Aligned.sortedByCoord.out.bed. Time taken: 14 s.
+Calculating coverage for star_najbardziej_ograniczone/sample_05Aligned.sortedByCoord.out.bam.
+Output: coverage/star_najbardziej_ograniczone/sample_05Aligned.sortedByCoord.out.bed. Time taken: 13 s.
+Calculating coverage for star_najbardziej_ograniczone/sample_06Aligned.sortedByCoord.out.bam.
+Output: coverage/star_najbardziej_ograniczone/sample_06Aligned.sortedByCoord.out.bed. Time taken: 11 s.
+Calculating coverage for star_najbardziej_ograniczone/sample_07Aligned.sortedByCoord.out.bam.
+Output: coverage/star_najbardziej_ograniczone/sample_07Aligned.sortedByCoord.out.bed. Time taken: 12 s.
 ...
 ```
 
