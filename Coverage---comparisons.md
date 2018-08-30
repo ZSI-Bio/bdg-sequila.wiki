@@ -36,3 +36,17 @@ real    138m58.070s
 user    131m3.484s
 sys     5m30.712s
 ```
+
+# bedtools
+### exome (blocks)
+
+```bash 
+docker run -it --rm -u root -v /data/samples/NA12878:/data biocontainers/bedtools bash
+
+root@131d1e99ad03:/data# time bedtools genomecov -ibam /data/NA12878.ga2.exome.maq.recal.bam -bga -strand + >> /data/bedcov.bed
+
+
+real    16m55.177s
+user    15m23.940s
+sys     1m29.920s
+```
