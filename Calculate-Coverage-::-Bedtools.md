@@ -13,6 +13,8 @@ docker pull biocontainers/bedtools
 git clone git@gist.github.com:3d9585ae1247ae54d41e7377f8ff49a6.git
 cd 3d9585ae1247ae54d41e7377f8ff49a6
 cp calc_cov.sh /data/samples/sequila-rna/data/dane
+cd /data/samples/sequila-rna/data/dane
+chmod 777 calc_cov.sh
 ls
 
 calc_cov.sh  fastq  hisat  star  star1  star_bardzo_ograniczone  star_mniej_ograniczone  star_najbardziej_ograniczone 
