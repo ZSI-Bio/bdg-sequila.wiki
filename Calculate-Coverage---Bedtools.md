@@ -7,7 +7,7 @@ How to calculate coverage (strand specific) using bedtools
 docker pull biocontainers/bedtools
 ```
 
-2. In your data folder create calc_cov.sh. Clone from GitHub and copy to your data folder.(source code: https://gist.github.com/agaszmurlo/3d9585ae1247ae54d41e7377f8ff49a6)
+2. In your data folder create calc_cov.sh. Clone from GitHub and copy to your data folder.
 
 ```bash
 git clone git@gist.github.com:3d9585ae1247ae54d41e7377f8ff49a6.git
