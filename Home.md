@@ -9,4 +9,4 @@ How to?
 
 
 SeQuiLa-RNA
-* [Regions smoothening]
+* [Regions smoothening](https://github.com/ZSI-Bio/bdg-sequila/wiki/Regions'-smoothening)
