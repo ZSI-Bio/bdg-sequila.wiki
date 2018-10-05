@@ -66,3 +66,9 @@ spark.time{
 ss.sql("select * from bdg_coverage('reads_genome','NA12878.hiseq','bdg')").count }
 
 ```
+
+```bash
+###piping
+curl ftp://ftp-trace.ncbi.nih.gov/1000genomes/ftp/technical/working/20101201_cg_NA12878/NA12878.hiseq.wgs.bwa.recal.bam | hdfs dfs -put - /tmp/fp16yq/data/genome/NA12878.bam
+
+```
