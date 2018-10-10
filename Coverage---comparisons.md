@@ -1,4 +1,6 @@
 ```bash
+Big cluster
+
 WGS   with GKL
 cores     time[s]
 ----------------
@@ -12,6 +14,13 @@ cores     time[s]
 300       47.8
 400       47.7
 500       43.3
+
+WES - local
+
+----------|1 . | . 2| . 3| . 5| . 10| 
+samtools
+sequila
+mosdepth
 
 ```
 
