@@ -4,7 +4,7 @@ Big cluster
 WGS   with GKL
 cores     time[s]
 ----------------
-1
+1        5583.9
 5        1592.7
 10       634.6
 25       245.5 
