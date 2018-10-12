@@ -24,16 +24,12 @@ WES - local
 samtools
 
 sequila
+
+```
 mosdepth
 
 WGS 
 file: proper.NA12878.wgs.bam
-
-
-| First Header  | Second Header |
-| ------------- | ------------- |
-| Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  |
 
 | threads | time [s] | time [m] |
 | ------ | -------- | ---------- |
@@ -41,7 +37,7 @@ file: proper.NA12878.wgs.bam
 | 2 |  |  | 
 
 
-```
+
 
 
 # mosdepth
