@@ -34,15 +34,13 @@ sequila
 
 # MOSDEPTH
 ### results
-Environment: cdh00.  
-
-WGS ( proper.NA12878.wgs.bam - 272G)
+Environment: cdh00. WGS file: proper.NA12878.wgs.bam - 272G, WES file NA12878.ga2.exome.maq.recal.bam - 17G
 
 | data | threads | time [s] | time [m] |
 |----- | ------ | -------- | ---------- |
 | WGS | 1 | 6495 | 108m15 | 
 | WGS | 5 | 1959  | 32m39 | 
-| WGS | 10 |  | | 
+| WGS | 10 | 1810 | 30m10 | 
 | WES | 1 | | | 
 | WES | 5 |  | | 
 | WES | 10 |  | | 
@@ -62,6 +60,9 @@ export LD_LIBRARY_PATH=/usr/local/lib
  { time ./mosdepth -t 4 prefix proper.NA12878.wgs.bam ; } 2> time4.txt
 
 ###exome
+
+# 1 thread
+{ time ./mosdepth  prefix ../NA12878.ga2.exome.maq.recal.bam ; } 2>wes_time_1.txt
 
 ```
 
