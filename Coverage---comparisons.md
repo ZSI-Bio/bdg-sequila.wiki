@@ -29,6 +29,12 @@ mosdepth
 WGS 
 file: proper.NA12878.wgs.bam
 
+
+| First Header  | Second Header |
+| ------------- | ------------- |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+
 | threads | time [s] | time [m] |
 | ------ | -------- | ---------- |
 | 1 | 6495 | 108m15 | 
