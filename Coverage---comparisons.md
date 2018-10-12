@@ -36,10 +36,10 @@ Environment: cdh00.
 
 WGS ( proper.NA12878.wgs.bam - 272G)
 
-| threads | time [s] | time [m] |
-| ------ | -------- | ---------- |
-| 1 | 6495 | 108m15 | 
-| 2 |  |  | 
+| data | threads | time [s] | time [m] |
+|----- | ------ | -------- | ---------- |
+| WGS | 1 | 6495 | 108m15 | 
+| WGS | 2 |  |  | 
 
 ```bash
 export LD_LIBRARY_PATH=/usr/local/lib
