@@ -23,9 +23,6 @@ cores     time(count)[s]    times(save)[s]
 WES - local
 
 ----------|1 . | . 2| . 3| . 5| . 10| 
-samtools
-
-sequila
 
 ```
 
@@ -50,6 +47,7 @@ Environment: cdh00. WGS file: proper.NA12878.wgs.bam - 272G, WES file NA12878.ga
 ```bash
 export LD_LIBRARY_PATH=/usr/local/lib
 
+### genome
 # 1 thread
  ./mosdepth prefix proper.NA12878.wgs.bam
  
@@ -59,7 +57,7 @@ export LD_LIBRARY_PATH=/usr/local/lib
  # write duration to file
  { time ./mosdepth -t 4 prefix proper.NA12878.wgs.bam ; } 2> time4.txt
 
-###exome
+### exome
 
 # 1 thread
 { time ./mosdepth  prefix ../NA12878.ga2.exome.maq.recal.bam ; } 2>wes_time_1.txt
