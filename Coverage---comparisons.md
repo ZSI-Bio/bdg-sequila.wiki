@@ -29,8 +29,8 @@ mosdepth
 WGS 
 file: proper.NA12878.wgs.bam
 
-|threads| time [s]| time [m] |
-|------|--------|------------|
+| threads | time [s] | time [m] |
+| ------ | -------- | ---------- |
 | 1 | 6495 | 108m15 | 
 | 2 |  |  | 
 
