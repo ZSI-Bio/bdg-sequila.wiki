@@ -59,9 +59,9 @@ export LD_LIBRARY_PATH=/usr/local/lib
 
 ### genome
 
-{ time ./mosdepth prefix ../NA12878.proper.wgs.bam ; } 2> wgs_time_1.txt
-{ time ./mosdepth -t 4 prefix ../NA12878.proper.wgs.bam ; } 2> wgs_time_5.txt
-{ time ./mosdepth -t 9 prefix ../NA12878.proper.wgs.bam ; } 2> wgs_time_9.txt
+{ time ./mosdepth prefix ../NA12878.proper.wgs.bam ; } 2>wgs_time_1.txt
+{ time ./mosdepth -t 4 prefix ../NA12878.proper.wgs.bam ; } 2>wgs_time_5.txt
+{ time ./mosdepth -t 9 prefix ../NA12878.proper.wgs.bam ; } 2>wgs_time_9.txt
 
 
 
