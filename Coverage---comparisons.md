@@ -41,7 +41,11 @@ WGS ( proper.NA12878.wgs.bam - 272G)
 | data | threads | time [s] | time [m] |
 |----- | ------ | -------- | ---------- |
 | WGS | 1 | 6495 | 108m15 | 
-| WGS | 4 + 1 | 1959  | 32m39 | 
+| WGS | 5 | 1959  | 32m39 | 
+| WGS | 10 |  | | 
+| WES | 1 | | | 
+| WES | 5 |  | | 
+| WES | 10 |  | | 
 
 ### commands
 
