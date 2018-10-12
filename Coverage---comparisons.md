@@ -26,35 +26,34 @@ samtools
 sequila
 
 ```
-mosdepth
 
-WGS 
-file: proper.NA12878.wgs.bam
+
+
+
+# mosdepth
+## RESULTS:
+Environment: cdh00.  
+
+WGS ( proper.NA12878.wgs.bam - 272G)
 
 | threads | time [s] | time [m] |
 | ------ | -------- | ---------- |
 | 1 | 6495 | 108m15 | 
 | 2 |  |  | 
 
-
-
-
-
-# mosdepth
 ```bash
-###genome
-#1th
-time docker run --rm -v /data/samples/NA12878:/tmp  ernfrid/mosdepth:0.2.3 sh -c "cd /tmp && mosdepth mosdepth_ /tmp/NA12878.hiseq.wgs.bwa.recal.bam"
+export LD_LIBRARY_PATH=/usr/local/lib
+
+# 1 thread
+ ./mosdepth prefix proper.NA12878.wgs.bam
+ 
+ # 4 decompression threads
+ ./mosdepth -t 4 prefix proper.NA12878.wgs.bam
+ 
+ # write duration to file
+ { time ./mosdepth -t 4 prefix proper.NA12878.wgs.bam ; } 2> time4.txt
 
 ###exome
-1th
-time docker run --rm -v /data/samples/NA12878:/tmp  ernfrid/mosdepth:0.2.3 sh -c "cd /tmp && mosdepth mosdepth_ /tmp/NA12878.ga2.exome.maq.recal.bam"
-[E::bam_read1] CIGAR and query sequence lengths differ for 61DC0AAXX100127:8:86:1139:20666
-[hts-nim] error in bam.queri
-
-real    4m50.040s
-user    0m0.036s
-sys     0m0.016s
 
 ```
 
