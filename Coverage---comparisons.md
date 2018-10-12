@@ -33,7 +33,7 @@ cores     time(count)[s]    times(save)[s]
 
 # MOSDEPTH
 ### results
-Environment: cdh00. WGS file: proper.NA12878.wgs.bam - 272G, WES file NA12878.ga2.exome.maq.recal.bam - 17G
+Environment: cdh00. WGS file: NA12878.proper.wgs.bam - 272G, WES file NA12878.proper.wes.bam - 17G
 
 | data | threads | time [s] | time [m] |
 |----- | ------ | -------- | ---------- |
