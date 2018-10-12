@@ -80,7 +80,7 @@ export LD_LIBRARY_PATH=/usr/local/lib
 | data | threads | time [s] | time [m] |
 |----- | ------ | -------- | ---------- |
 | WES | 1 | 720 | 12.5 | 
-| WGS | 1 | | | 
+| WGS | 1 | 8370 | 139m30 | 
 
 
 ### commands
