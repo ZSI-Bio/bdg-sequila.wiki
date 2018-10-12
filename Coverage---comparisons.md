@@ -30,8 +30,8 @@ sequila
 
 
 
-# mosdepth
-## RESULTS:
+# MOSDEPTH
+### results
 Environment: cdh00.  
 
 WGS ( proper.NA12878.wgs.bam - 272G)
@@ -40,6 +40,8 @@ WGS ( proper.NA12878.wgs.bam - 272G)
 |----- | ------ | -------- | ---------- |
 | WGS | 1 | 6495 | 108m15 | 
 | WGS | 2 |  |  | 
+
+### commands
 
 ```bash
 export LD_LIBRARY_PATH=/usr/local/lib
