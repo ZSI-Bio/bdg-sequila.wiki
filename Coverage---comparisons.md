@@ -1,7 +1,7 @@
 ```bash
 Big cluster
 
-
+SEQUILA-COV
 
 WGS   with GKL
 cores     time(count)[s]    times(save)[s]
@@ -17,12 +17,23 @@ cores     time(count)[s]    times(save)[s]
 400       47.7                    70.7
 500       43.3                    65.7
 
+
 WES - local
 
 ----------|1 . | . 2| . 3| . 5| . 10| 
 samtools
+
 sequila
 mosdepth
+
+WGS 
+file: proper.NA12878.wgs.bam
+
+|threads| time [s]| time [m] |
+-----------------------------
+| 1 | 6495 | 108m15 | 
+| 2 |  |  | 
+
 
 ```
 
