@@ -75,24 +75,16 @@ export LD_LIBRARY_PATH=/usr/local/lib
 | WES | 1 | 720 | 12.5 | 
 
 
+### commands
+
 ```bash
 
 
-###exome
-#1th
-mwiewiorka@cdh00:/data/samples/NA12878$ time samtools depth NA12878.ga2.exome.maq.recal.bam > NA12878.ga2.exome.maq.recal.depth
+# exome
+{ time samtools depth NA12878.ga2.exome.maq.recal.bam > samtools/NA12878.ga2.exome.maq.recal.depth ; } 2> samtools/wes_time.txt
 
-real    13m4.456s
-user    12m42.408s
-sys     0m19.660s
-
-###genome
-#1th
-mwiewiorka@cdh00:/data/samples/NA12878$ time samtools depth NA12878.hiseq.wgs.bwa.recal.bam > NA12878.hiseq.wgs.bwa.recal.depth
-
-real    138m58.070s
-user    131m3.484s
-sys     5m30.712s
+# genome
+{ time samtools depth NA12878.hiseq.wgs.bwa.recal.bam > samtools/NA12878.hiseq.wgs.bwa.recal.depth ; } 2> samtools/wgs_time.txt
 ```
 
 # bedtools
