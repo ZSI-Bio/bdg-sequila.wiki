@@ -4,6 +4,10 @@
 ```bash
 Big cluster
 
+WES - local
+
+----------|1 . | . 2| . 3| . 5| . 10| 
+
 
 WGS   with GKL
 cores     time(count)[s]    times(save)[s]
@@ -20,9 +24,7 @@ cores     time(count)[s]    times(save)[s]
 500       43.3                    65.7
 
 
-WES - local
 
-----------|1 . | . 2| . 3| . 5| . 10| 
 
 ```
 
@@ -35,12 +37,13 @@ Environment: cdh00. WGS file: proper.NA12878.wgs.bam - 272G, WES file NA12878.ga
 
 | data | threads | time [s] | time [m] |
 |----- | ------ | -------- | ---------- |
+| WES | 1 | 387 | 6m27| 
+| WES | 5 | 136  | 2m16 | 
+| WES | 10 | 135 | 2m15| 
 | WGS | 1 | 6495 | 108m15 | 
 | WGS | 5 | 1959  | 32m39 | 
 | WGS | 10 | 1810 | 30m10 | 
-| WES | 1 | 387 | 6m27| 
-| WES | 5 | 121  | 2m16 | 
-| WES | 10 |  | | 
+
 
 ### commands
 
@@ -69,8 +72,8 @@ export LD_LIBRARY_PATH=/usr/local/lib
 
 | data | threads | time [s] | time [m] |
 |----- | ------ | -------- | ---------- |
-| WGS | 1 | | | 
 | WES | 1 | 720 | 12.5 | 
+| WGS | 1 | | | 
 
 
 ### commands
