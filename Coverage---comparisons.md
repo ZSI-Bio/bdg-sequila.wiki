@@ -39,7 +39,7 @@ Environment: cdh00. WGS file: proper.NA12878.wgs.bam - 272G, WES file NA12878.ga
 | WGS | 5 | 1959  | 32m39 | 
 | WGS | 10 | 1810 | 30m10 | 
 | WES | 1 | 387 | 6m27| 
-| WES | 5 |  | | 
+| WES | 5 | 121  | 2m16 | 
 | WES | 10 |  | | 
 
 ### commands
