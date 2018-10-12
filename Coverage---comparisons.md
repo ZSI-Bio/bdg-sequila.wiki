@@ -66,7 +66,15 @@ export LD_LIBRARY_PATH=/usr/local/lib
 
 ```
 
-# samtools
+# SAMTOOLS
+### results
+
+| data | threads | time [s] | time [m] |
+|----- | ------ | -------- | ---------- |
+| WGS | 1 | | | 
+| WES | 1 | 720 | 12.5 | 
+
+
 ```bash
 
 
