@@ -50,20 +50,20 @@ Environment: cdh00. WGS file: proper.NA12878.wgs.bam - 272G, WES file NA12878.ga
 ```bash
 export LD_LIBRARY_PATH=/usr/local/lib
 
-### genome
-# 1 thread
- ./mosdepth prefix proper.NA12878.wgs.bam
- 
- # 4 decompression threads
- ./mosdepth -t 4 prefix proper.NA12878.wgs.bam
- 
- # write duration to file
- { time ./mosdepth -t 4 prefix proper.NA12878.wgs.bam ; } 2> time4.txt
-
 ### exome
 
-# 1 thread
-{ time ./mosdepth  prefix ../NA12878.ga2.exome.maq.recal.bam ; } 2>wes_time_1.txt
+{ time ./mosdepth prefix ../NA12878.proper.wes.bam ; } 2>wes_time_1.txt
+{ time ./mosdepth -t 4 prefix ../NA12878.proper.wes.bam ; } 2>wes_time_5.txt
+{ time ./mosdepth -t 9 prefix ../NA12878.proper.wes.bam ; } 2>wes_time_10.txt
+
+
+### genome
+
+{ time ./mosdepth prefix ../NA12878.proper.wgs.bam ; } 2> wgs_time_1.txt
+{ time ./mosdepth -t 4 prefix ../NA12878.proper.wgs.bam ; } 2> wgs_time_5.txt
+{ time ./mosdepth -t 9 prefix ../NA12878.proper.wgs.bam ; } 2> wgs_time_9.txt
+
+
 
 ```
 
