@@ -59,16 +59,16 @@ export LD_LIBRARY_PATH=/usr/local/lib
 
 ### exome
 
-{ time ./mosdepth prefix ../NA12878.proper.wes.bam ; } 2>wes_time_1.txt
-{ time ./mosdepth -t 4 prefix ../NA12878.proper.wes.bam ; } 2>wes_time_5.txt
-{ time ./mosdepth -t 9 prefix ../NA12878.proper.wes.bam ; } 2>wes_time_10.txt
+{ time ./mosdepth prefix ../NA12878.proper.wes.bam ; } 2>> wes_time_1.txt
+{ time ./mosdepth -t 4 prefix ../NA12878.proper.wes.bam ; } 2>> wes_time_5.txt
+{ time ./mosdepth -t 9 prefix ../NA12878.proper.wes.bam ; } 2>> wes_time_10.txt
 
 
 ### genome
 
-{ time ./mosdepth prefix ../NA12878.proper.wgs.bam ; } 2>wgs_time_1.txt
-{ time ./mosdepth -t 4 prefix ../NA12878.proper.wgs.bam ; } 2>wgs_time_5.txt
-{ time ./mosdepth -t 9 prefix ../NA12878.proper.wgs.bam ; } 2>wgs_time_9.txt
+{ time ./mosdepth prefix ../NA12878.proper.wgs.bam ; } 2>> wgs_time_1.txt
+{ time ./mosdepth -t 4 prefix ../NA12878.proper.wgs.bam ; } 2>> wgs_time_5.txt
+{ time ./mosdepth -t 9 prefix ../NA12878.proper.wgs.bam ; } 2>> wgs_time_9.txt
 
 
 
@@ -89,10 +89,10 @@ export LD_LIBRARY_PATH=/usr/local/lib
 
 
 # exome
-{ time samtools depth NA12878.ga2.exome.maq.recal.bam > samtools/NA12878.ga2.exome.maq.recal.depth ; } 2> samtools/wes_time.txt
+{ time samtools depth NA12878.ga2.exome.maq.recal.bam > samtools/NA12878.ga2.exome.maq.recal.depth ; } 2>> samtools/wes_time.txt
 
 # genome
-{ time samtools depth NA12878.hiseq.wgs.bwa.recal.bam > samtools/NA12878.hiseq.wgs.bwa.recal.depth ; } 2> samtools/wgs_time.txt
+{ time samtools depth NA12878.hiseq.wgs.bwa.recal.bam > samtools/NA12878.hiseq.wgs.bwa.recal.depth ; } 2>> samtools/wgs_time.txt
 ```
 
 # bedtools
