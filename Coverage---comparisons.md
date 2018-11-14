@@ -59,9 +59,9 @@ export LD_LIBRARY_PATH=/usr/local/lib
 
 ### exome
 
-{ time ./mosdepth prefix ../NA12878.proper.wes.bam ; } 2>> wes_time_1.txt
-{ time ./mosdepth -t 4 prefix ../NA12878.proper.wes.bam ; } 2>> wes_time_5.txt
-{ time ./mosdepth -t 9 prefix ../NA12878.proper.wes.bam ; } 2>> wes_time_10.txt
+{ time mos/mosdepth prefix NA12878.proper.wes.bam ; } 2>> mos_wes_time_1.txt
+{ time mos/mosdepth -t 4 prefix NA12878.proper.wes.bam ; } 2>> mos_wes_time_5.txt
+{ time mos/mosdepth -t 9 prefix NA12878.proper.wes.bam ; } 2>> mos_wes_time_10.txt
 
 
 ### genome
