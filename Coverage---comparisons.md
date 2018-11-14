@@ -70,7 +70,8 @@ export LD_LIBRARY_PATH=/usr/local/lib
 { time ./mosdepth -t 4 prefix ../NA12878.proper.wgs.bam ; } 2>> wgs_time_5.txt
 { time ./mosdepth -t 9 prefix ../NA12878.proper.wgs.bam ; } 2>> wgs_time_9.txt
 
-
+### fixed-length window for exome
+./mosdepth  --by 500 win ../NA12878.ga2.exome.maq.recal.bam
 
 ```
 
