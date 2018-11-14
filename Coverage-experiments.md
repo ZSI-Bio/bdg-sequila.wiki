@@ -72,3 +72,29 @@ ss.sql("select * from bdg_coverage('reads_genome','NA12878.hiseq','bdg')").count
 curl ftp://ftp-trace.ncbi.nih.gov/1000genomes/ftp/technical/working/20101201_cg_NA12878/NA12878.hiseq.wgs.bwa.recal.bam | hdfs dfs -put - /tmp/fp16yq/data/genome/NA12878.bam
 
 ```
+
+
+## ORC vs SNAPPY
+```scala
+/*orc vs paqrquet - snappy*/
+import org.apache.spark.sql.SequilaSession
+import org.biodatageeks.utils.{SequilaRegister, UDFRegister}
+val ss = SequilaSession(spark)
+SequilaRegister.register(ss)
+ss.sqlContext.setConf("spark.biodatageeks.bam.useGKLInflate","true")
+ss.sqlContext.setConf("spark.biodatageeks.bam.useSparkBAM","false")
+  ss.sql("""
+    CREATE TABLE IF NOT EXISTS reads_genome USING org.biodatageeks.datasources.BAM.BAMDataSource OPTIONS(path '/tmp/fp16yq/data/genome/*.bam')""")
+ spark.time{
+ ss.sql(s"SELECT * FROM bdg_coverage('reads_genome','NA12878', 'blocks')").write.format("parquet").option("compression","snappy").save("/tmp/fp16yq/data/50snappy.parquet")}
+import org.apache.spark.sql.SequilaSession
+import org.biodatageeks.utils.{SequilaRegister, UDFRegister}
+val ss = SequilaSession(spark)
+SequilaRegister.register(ss)
+ss.sqlContext.setConf("spark.biodatageeks.bam.useGKLInflate","true")
+ss.sqlContext.setConf("spark.biodatageeks.bam.useSparkBAM","false")
+  ss.sql("""
+    CREATE TABLE IF NOT EXISTS reads_genome USING org.biodatageeks.datasources.BAM.BAMDataSource OPTIONS(path '/tmp/fp16yq/data/genome/*.bam')""")
+ spark.time{
+ ss.sql(s"SELECT * FROM bdg_coverage('reads_genome','NA12878', 'blocks')").write.format("orc").option("compression","snappy").save("/tmp/fp16yq/data/50snappy.orc")}
+```
