@@ -98,3 +98,24 @@ ss.sqlContext.setConf("spark.biodatageeks.bam.useSparkBAM","false")
  spark.time{
  ss.sql(s"SELECT * FROM bdg_coverage('reads_genome','NA12878', 'blocks')").write.format("orc").option("compression","snappy").save("/tmp/fp16yq/data/50snappy.orc")}
 ```
+
+## Block size tuning
+```bash
+#32MB
+hadoop fs -mkdir -p  /tmp/fp16yq/data/exome/32MB/
+hadoop fs -D dfs.block.size=$((134217728/4)) -put NA12878_exome.bam /tmp/fp16yq/data/exome/32MB/
+```
+
+```scala
+import org.apache.spark.sql.SequilaSession
+import org.biodatageeks.utils.{SequilaRegister, UDFRegister}
+val ss = SequilaSession(spark)
+SequilaRegister.register(ss)
+ss.sqlContext.setConf("spark.biodatageeks.bam.useGKLInflate","true")
+ss.sqlContext.setConf("spark.biodatageeks.bam.useSparkBAM","false")
+  ss.sql("""
+    CREATE TABLE IF NOT EXISTS reads_exome USING org.biodatageeks.datasources.BAM.BAMDataSource OPTIONS(path '/tmp/fp16yq/data/exome/32MB/*.bam')""")
+ spark.time{
+ ss.sql(s"SELECT * FROM bdg_coverage('reads_exome','NA12878', 'blocks')").write.format("parquet").save("/tmp/fp16yq/data/32MB_100.parquet")}
+
+```
