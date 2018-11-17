@@ -117,9 +117,18 @@ ss.sqlContext.setConf("spark.biodatageeks.bam.useSparkBAM","false")
   ss.sql("""
     CREATE TABLE IF NOT EXISTS reads_exome USING org.biodatageeks.datasources.BAM.BAMDataSource OPTIONS(path '/tmp/fp16yq/data/exome/32MB/*.bam')""")
  spark.time{
- ss.sql(s"SELECT * FROM bdg_coverage('reads_exome','NA12878', 'blocks')").write.format("parquet").save("/tmp/fp16yq/data/32MB_300_3.parquet")}
+ ss.sql(s"SELECT * FROM bdg_coverage('reads_exome','NA12878', 'blocks')").write.format("parquet").save("/tmp/fp16yq/data/32MB_200_4.parquet")}
 
-/*windos - 500*/
+/*windows - 500*/
+import org.apache.spark.sql.SequilaSession
+import org.biodatageeks.utils.{SequilaRegister, UDFRegister}
+val ss = SequilaSession(spark)
+SequilaRegister.register(ss)
+ss.sqlContext.setConf("spark.biodatageeks.bam.useGKLInflate","true")
+ss.sqlContext.setConf("spark.biodatageeks.bam.useSparkBAM","false")
+/*bases-blocks*/
+  ss.sql("""
+    CREATE TABLE IF NOT EXISTS reads_exome USING org.biodatageeks.datasources.BAM.BAMDataSource OPTIONS(path '/tmp/fp16yq/data/exome/32MB/*.bam')""")
 spark.time{
-ss.sql(s"SELECT * FROM bdg_coverage('reads_exome','NA12878', 'blocks', '500')").write.format("parquet").save("/tmp/fp16yq/data/1ebbb.parquet") }
+ss.sql(s"SELECT * FROM bdg_coverage('reads_exome','NA12878', 'blocks', '500')").write.format("parquet").save("/tmp/fp16yq/data/32MB_w500_3.parquet") }
 ```
