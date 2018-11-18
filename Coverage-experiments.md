@@ -132,3 +132,12 @@ ss.sqlContext.setConf("spark.biodatageeks.bam.useSparkBAM","false")
 spark.time{
 ss.sql(s"SELECT * FROM bdg_coverage('reads_exome','NA12878', 'blocks', '500')").write.format("parquet").save("/tmp/fp16yq/data/32MB_w500_3.parquet") }
 ```
+
+## build mosdepth from source
+```bash
+export LD_LIBRARY_PATH=/usr/local/lib
+git clone https://github.com/brentp/mosdepth.git
+cd mosdepth
+docker run --rm  -it -v `pwd`:/usr/src/app -w /usr/src/app nimlang/nim bash
+
+```
