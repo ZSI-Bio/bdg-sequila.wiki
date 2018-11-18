@@ -128,23 +128,25 @@ sys     1m29.920s
 rm -rf ~/.ivy2/cache/org.biodatageeks/bdg-sequila_2.11/*
 rm -rf ~/.ivy2/jars/org.biodatageeks_bdg-sequila_2.11*
 cd /data/local/opt/spark-2.3.2-bin-hadoop2.7/bin/
-export HADOOP_CONF_DIR=/etc/hadoop/conf
+#unset in local mode export HADOOP_CONF_DIR=/etc/hadoop/conf
 export cores=1
-./spark-shell --conf "spark.sql.catalogImplementation=in-memory" --master=local[$cores] --driver-memory=32g --packages org.biodatageeks:bdg-sequila_2.11:0.4.1-SNAPSHOT --repositories https://zsibio.ii.pw.edu.pl/nexus/repository/maven-snapshots/ -v
+./spark-shell --conf "spark.driver.extraJavaOptions=-Dmapred.max.split.size=134217728" --conf "spark.sql.catalogImplementation=in-memory" --master=local[$cores] --driver-memory=12g --packages org.biodatageeks:bdg-sequila_2.11:0.4.1-SNAPSHOT --repositories https://zsibio.ii.pw.edu.pl/nexus/repository/maven-snapshots/ -v
 ```
 
 ```scala
 import org.apache.spark.sql.SequilaSession
-import org.biodatageeks.utils.{SequilaRegister, UDFRegister}
+import org.biodatageeks.utils.{SequilaRegister, UDFRegister,BDGInternalParams}
+spark.sqlContext.setConf(BDGInternalParams.InputSplitSize, "134217728")
 val ss = SequilaSession(spark)
 SequilaRegister.register(ss)
 ss.sqlContext.setConf("spark.biodatageeks.bam.useGKLInflate","true")
 ss.sqlContext.setConf("spark.biodatageeks.bam.useSparkBAM","false")
+
 /* WES -bases-blocks*/
   ss.sql("""
     CREATE TABLE IF NOT EXISTS reads_exome USING org.biodatageeks.datasources.BAM.BAMDataSource OPTIONS(path '/data/samples/NA12878/WES/NA12878*.bam')""")
  spark.time{
- ss.sql(s"SELECT * FROM bdg_coverage('reads_exome','NA12878', 'blocks')").write.format("parquet").save("/data/samples/NA12878/output_tmp/wes_1_1.parquet")}
+ ss.sql(s"SELECT * FROM bdg_coverage('reads_exome','NA12878', 'blocks')").write.format("parquet").save("/data/samples/NA12878/output_tmp/wes_1_9.parquet")}
 
 /* WGS -bases-blocks*/
 import org.apache.spark.sql.SequilaSession
