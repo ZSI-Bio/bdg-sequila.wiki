@@ -123,7 +123,7 @@ real    16m55.177s
 user    15m23.940s
 sys     1m29.920s
 ```
-#sequila local
+# sequila local
 ```bash
 rm -rf ~/.ivy2/cache/org.biodatageeks/bdg-sequila_2.11/*
 rm -rf ~/.ivy2/jars/org.biodatageeks_bdg-sequila_2.11*
@@ -131,3 +131,51 @@ cd /data/local/opt/spark-2.3.2-bin-hadoop2.7/bin/
 export HADOOP_CONF_DIR=/etc/hadoop/conf
 export cores=1
 spark-shell --master=local[$cores] --driver-memory=32g --packages org.biodatageeks:bdg-sequila_2.11:0.4.1-SNAPSHOT --repositories https://zsibio.ii.pw.edu.pl/nexus/repository/maven-snapshots/ -v
+
+```scala
+import org.apache.spark.sql.SequilaSession
+import org.biodatageeks.utils.{SequilaRegister, UDFRegister}
+val ss = SequilaSession(spark)
+SequilaRegister.register(ss)
+ss.sqlContext.setConf("spark.biodatageeks.bam.useGKLInflate","true")
+ss.sqlContext.setConf("spark.biodatageeks.bam.useSparkBAM","false")
+/* WES -bases-blocks*/
+  ss.sql("""
+    CREATE TABLE IF NOT EXISTS reads_exome USING org.biodatageeks.datasources.BAM.BAMDataSource OPTIONS(path '/data/samples/NA12878/WES/NA12878.proper.wes.bam')""")
+ spark.time{
+ ss.sql(s"SELECT * FROM bdg_coverage('reads_exome','NA12878', 'blocks')").write.format("parquet").save("/data/samples/NA12878/output_tmp/wes_1_1.parquet")}
+
+/* WGS -bases-blocks*/
+import org.apache.spark.sql.SequilaSession
+import org.biodatageeks.utils.{SequilaRegister, UDFRegister}
+val ss = SequilaSession(spark)
+SequilaRegister.register(ss)
+ss.sqlContext.setConf("spark.biodatageeks.bam.useGKLInflate","true")
+ss.sqlContext.setConf("spark.biodatageeks.bam.useSparkBAM","false")
+/*bases-blocks*/
+  ss.sql("""
+    CREATE TABLE IF NOT EXISTS reads_genome USING org.biodatageeks.datasources.BAM.BAMDataSource OPTIONS(path '/data/samples/NA12878/NA12878.proper.wgs.bam')""")
+ spark.time{
+ ss.sql(s"SELECT * FROM bdg_coverage('reads_genome','NA12878', 'blocks')").write.format("parquet").save("/data/samples/NA12878/output_tmp/wgs_1_1.parquet")}
+
+
+
+
+/*windows - 500*/
+import org.apache.spark.sql.SequilaSession
+import org.biodatageeks.utils.{SequilaRegister, UDFRegister}
+val ss = SequilaSession(spark)
+SequilaRegister.register(ss)
+ss.sqlContext.setConf("spark.biodatageeks.bam.useGKLInflate","true")
+ss.sqlContext.setConf("spark.biodatageeks.bam.useSparkBAM","false")
+/*bases-blocks*/
+  ss.sql("""
+    CREATE TABLE IF NOT EXISTS reads_exome USING org.biodatageeks.datasources.BAM.BAMDataSource OPTIONS(path '/tmp/fp16yq/data/exome/32MB/*.bam')""")
+spark.time{
+ss.sql(s"SELECT * FROM bdg_coverage('reads_exome','NA12878', 'blocks', '500')").write.format("parquet").save("/tmp/fp16yq/data/32MB_w500_3.parquet") }
+ Add a custom footer
+ Pages 10
+
+
+
+```
