@@ -82,6 +82,11 @@ export LD_LIBRARY_PATH=/usr/local/lib
 { time mos/mosdepth -n --by 500 win NA12878.proper.wes.bam ; } 2>> mos_wes_win_time_1.txt
 { time mos/mosdepth -n -t 4 --by 500 win NA12878.proper.wes.bam ; } 2>> mos_wes_win_time_5.txt
 { time mos/mosdepth -n -t 9 --by 500 win NA12878.proper.wes.bam ; } 2>> mos_wes_win_time_10.txt
+
+### fixed-length window for genome
+{ time mos/mosdepth -n --by 500 win NA12878.proper.wgs.bam ; } 2>> mos_wgs_win_time_1.txt
+{ time mos/mosdepth -n -t 4 --by 500 win NA12878.proper.wgs.bam ; } 2>> mos_wgs_win_time_5.txt
+{ time mos/mosdepth -n -t 9 --by 500 win NA12878.proper.wgs.bam ; } 2>> mos_wgs_win_time_10.txt
 ```
 
 # SAMTOOLS
