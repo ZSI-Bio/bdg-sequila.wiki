@@ -44,7 +44,9 @@ Environment: cdh00. WGS file: NA12878.proper.wgs.bam - 272G, WES file NA12878.pr
 
 | data | threads | time [s] | time [m] |
 |----- | ------ | -------- | ---------- |
-| WES | 1 | 387 | 6m27| 
+| WES(0.2.3) | 1 | 387 | 6m27| 
+| WES(0.2.4) | 1 | 411 | 6m50| 
+| WES(0.2.4 -x) | 1 | 372 | 6m12| 
 | WES | 5 | 136  | 2m16 | 
 | WES | 10 | 135 | 2m15| 
 | WGS | 1 | 6495 | 108m15 | 
@@ -62,6 +64,10 @@ export LD_LIBRARY_PATH=/usr/local/lib
 { time mos/mosdepth prefix NA12878.proper.wes.bam ; } 2>> mos_wes_time_1.txt
 { time mos/mosdepth -t 4 prefix NA12878.proper.wes.bam ; } 2>> mos_wes_time_5.txt
 { time mos/mosdepth -t 9 prefix NA12878.proper.wes.bam ; } 2>> mos_wes_time_10.txt
+
+### exome 0.2.4
+{ time mos/mosdepth_0.2.4 prefix NA12878.proper.wes.bam ; } 2>> mos_wes_time_1_0.2.4.txt
+{ time mos/mosdepth_0.2.4 -x prefix NA12878.proper.wes.bam ; } 2>> mos_wes_time_1_0.2.4.txt
 
 
 ### genome
