@@ -142,7 +142,7 @@ ss.sqlContext.setConf("spark.biodatageeks.bam.useGKLInflate","true")
 ss.sqlContext.setConf("spark.biodatageeks.bam.useSparkBAM","false")
 /* WES -bases-blocks*/
   ss.sql("""
-    CREATE TABLE IF NOT EXISTS reads_exome USING org.biodatageeks.datasources.BAM.BAMDataSource OPTIONS(path '/data/samples/NA12878/WES/NA12878.proper.wes.bam')""")
+    CREATE TABLE IF NOT EXISTS reads_exome USING org.biodatageeks.datasources.BAM.BAMDataSource OPTIONS(path '/data/samples/NA12878/WES/NA12878*.bam')""")
  spark.time{
  ss.sql(s"SELECT * FROM bdg_coverage('reads_exome','NA12878', 'blocks')").write.format("parquet").save("/data/samples/NA12878/output_tmp/wes_1_1.parquet")}
 
@@ -155,7 +155,7 @@ ss.sqlContext.setConf("spark.biodatageeks.bam.useGKLInflate","true")
 ss.sqlContext.setConf("spark.biodatageeks.bam.useSparkBAM","false")
 /*bases-blocks*/
   ss.sql("""
-    CREATE TABLE IF NOT EXISTS reads_genome USING org.biodatageeks.datasources.BAM.BAMDataSource OPTIONS(path '/data/samples/NA12878/NA12878.proper.wgs.bam')""")
+    CREATE TABLE IF NOT EXISTS reads_genome USING org.biodatageeks.datasources.BAM.BAMDataSource OPTIONS(path '/data/samples/NA12878/NA12878*.bam')""")
  spark.time{
  ss.sql(s"SELECT * FROM bdg_coverage('reads_genome','NA12878', 'blocks')").write.format("parquet").save("/data/samples/NA12878/output_tmp/wgs_1_1.parquet")}
 
