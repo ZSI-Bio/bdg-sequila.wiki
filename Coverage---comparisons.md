@@ -131,6 +131,7 @@ cd /data/local/opt/spark-2.3.2-bin-hadoop2.7/bin/
 export HADOOP_CONF_DIR=/etc/hadoop/conf
 export cores=1
 spark-shell --master=local[$cores] --driver-memory=32g --packages org.biodatageeks:bdg-sequila_2.11:0.4.1-SNAPSHOT --repositories https://zsibio.ii.pw.edu.pl/nexus/repository/maven-snapshots/ -v
+```
 
 ```scala
 import org.apache.spark.sql.SequilaSession
