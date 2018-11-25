@@ -6,5 +6,13 @@ spark-shell -i performance/bdg_perf/bdg_perf_sequila.scala --packages org.postgr
 ## Setup a database
 ```bash
 docker run --name bdg-sequila-perf -e POSTGRES_PASSWORD=mysecretpassword -d -p 5435:5432 postgres:10.5
+docker exec -u postgres -it bdg-sequila-perf psql
+
+```
+
+```sql
+CREATE DATABASE bdg_perf;
+CREATE USER bdgeek WITH ENCRYPTED PASSWORD 'mysecretpassword';
+GRANT ALL PRIVILEGES ON DATABASE bdg_perf TO bdgeek;
 
 ```
