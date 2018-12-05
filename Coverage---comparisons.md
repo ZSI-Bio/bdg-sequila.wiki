@@ -36,6 +36,18 @@ cores .   times(save)[s]
 ```
 
 
+#GATK DepthOfCoverage
+### command
+```bash
+### exome
+{ time docker run -it  -v /data/samples/NA12878/WES:/data/ -v /data/samples/hg_builds/:/ref/ broadinstitute/gatk3:3.8-1 \
+  java -jar GenomeAnalysisTK.jar \
+    -T DepthOfCoverage \
+    -R /ref/Homo_sapiens_assembly18.fasta \
+    -o /data/gatk_doc_test.txt \
+    -I /data/NA12878.proper.wes.bam \
+    -omitIntervals \
+    -nt 1} 2>> gatk_wes_time_1.txt
 
 
 # MOSDEPTH
