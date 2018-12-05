@@ -36,7 +36,7 @@ cores .   times(save)[s]
 ```
 
 
-#GATK DepthOfCoverage
+# GATK DepthOfCoverage
 ### command
 ```bash
 ### exome
