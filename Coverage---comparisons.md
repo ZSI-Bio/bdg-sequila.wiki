@@ -49,7 +49,7 @@ cores .   times(save)[s]
     -omitIntervals \
     -nt 1} 2>> gatk_wes_time_1.txt
 
-
+```
 # MOSDEPTH
 ### results
 Environment: cdh00. WGS file: NA12878.proper.wgs.bam - 272G, WES file NA12878.proper.wes.bam - 17G
