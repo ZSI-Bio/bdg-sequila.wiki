@@ -6,3 +6,7 @@ How the HaplotypeCaller's reference confidence model works:
 GenotypeLikelihoods:
 
 [https://software.broadinstitute.org/gatk/documentation/article.php?id=4442](https://software.broadinstitute.org/gatk/documentation/article.php?id=4442)
+
+What is gVCF:
+
+[https://software.broadinstitute.org/gatk/documentation/article.php?id=4017](https://software.broadinstitute.org/gatk/documentation/article.php?id=4017)
