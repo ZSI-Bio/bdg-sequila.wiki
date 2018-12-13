@@ -1,0 +1,8 @@
+How the HaplotypeCaller's reference confidence model works:
+
+[https://software.broadinstitute.org/gatk/documentation/article.php?id=4042](https://software.broadinstitute.org/gatk/documentation/article.php?id=4042)
+
+
+GenotypeLikelihoods:
+
+[https://software.broadinstitute.org/gatk/documentation/article.php?id=4442](https://software.broadinstitute.org/gatk/documentation/article.php?id=4442)
