@@ -10,3 +10,7 @@ GenotypeLikelihoods:
 What is gVCF:
 
 [https://software.broadinstitute.org/gatk/documentation/article.php?id=4017](https://software.broadinstitute.org/gatk/documentation/article.php?id=4017)
+
+TODO:
+- check out avocado and guacamole project
+- check out GATK spark functionality
