@@ -19,4 +19,7 @@ real    1m2.585s
 user    0m59.652s
 sys     0m1.312s
 
+wc -l pileup.txt 
+58362811 pileup.txt
+
 ```
