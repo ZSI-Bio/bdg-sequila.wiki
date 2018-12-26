@@ -10,3 +10,13 @@
 [samtools 2](https://github.com/samtools/samtools/issues/945)
  
 [GATK](https://software.broadinstitute.org/gatk/documentation/tooldocs/4.0.0.0/org_broadinstitute_hellbender_tools_walkers_qc_Pileup.php)
+
+# Some benchmarks/baselines
+
+```bash
+time samtools mpileup -B NA12878.chrom20.ILLUMINA.bwa.CEU.low_coverage.20121211.bam -o pileup.txt
+real    1m2.585s
+user    0m59.652s
+sys     0m1.312s
+
+```
