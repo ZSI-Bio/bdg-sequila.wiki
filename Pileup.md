@@ -1,9 +1,12 @@
 # Useful resources
 
 [MD tags 1](http://zenfractal.com/2013/06/19/playing-with-matches/)
-
 [MD tags 2](https://github.com/vsbuffalo/devnotes/wiki/The-MD-Tag-in-BAM-Files)
-
 [MD tags 3](https://www.biostars.org/p/313278/)
 
+# Implementations
 
+[samtools 1](https://davetang.org/muse/2015/08/26/samtools-mpileup/)
+[samtools 2](https://github.com/samtools/samtools/issues/945)
+ 
+[GATK](https://software.broadinstitute.org/gatk/documentation/tooldocs/4.0.0.0/org_broadinstitute_hellbender_tools_walkers_qc_Pileup.php)
