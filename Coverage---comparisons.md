@@ -188,10 +188,21 @@ ss.sqlContext.setConf("spark.biodatageeks.bam.useSparkBAM","false")
     CREATE TABLE IF NOT EXISTS reads_exome USING org.biodatageeks.datasources.BAM.BAMDataSource OPTIONS(path '/tmp/fp16yq/data/exome/32MB/*.bam')""")
 spark.time{
 ss.sql(s"SELECT * FROM bdg_coverage('reads_exome','NA12878', 'blocks', '500')").write.format("parquet").save("/tmp/fp16yq/data/32MB_w500_3.parquet") }
- Add a custom footer
- Pages 10
 
+/*CRAM*/
+import org.apache.spark.sql.SequilaSession
+import org.biodatageeks.utils.{SequilaRegister, UDFRegister,BDGInternalParams}
+spark.sqlContext.setConf(BDGInternalParams.InputSplitSize, "134217728")
+val ss = SequilaSession(spark)
+SequilaRegister.register(ss)
+ss.sqlContext.setConf("spark.biodatageeks.bam.useGKLInflate","true")
+ss.sqlContext.setConf("spark.biodatageeks.bam.useSparkBAM","false")
 
+/* WES -bases-blocks*/
+  ss.sql("""
+    CREATE TABLE IF NOT EXISTS reads_exome USING org.biodatageeks.datasources.BAM.CRAMDataSource OPTIONS(path '/tmp/fp16yq/data/exome/NA12878.*.cram', refPath 'hdfs://datalab/tmp/fp16yq/data/ref/Homo_sapiens_assembly18.fasta')""")
+ spark.time{
+ ss.sql(s"SELECT * FROM bdg_coverage('reads_exome','NA12878', 'blocks')").write.format("parquet").save("/tmp/fp16yq/data/wes_10_1.parquet")}
 
 ```
 
