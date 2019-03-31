@@ -192,17 +192,44 @@ ss.sql(s"SELECT * FROM bdg_coverage('reads_exome','NA12878', 'blocks', '500')").
 /*CRAM*/
 import org.apache.spark.sql.SequilaSession
 import org.biodatageeks.utils.{SequilaRegister, UDFRegister,BDGInternalParams}
-spark.sqlContext.setConf(BDGInternalParams.InputSplitSize, "134217728")
+//spark.sqlContext.setConf(BDGInternalParams.InputSplitSize, "134217728")
 val ss = SequilaSession(spark)
 SequilaRegister.register(ss)
 ss.sqlContext.setConf("spark.biodatageeks.bam.useGKLInflate","true")
 ss.sqlContext.setConf("spark.biodatageeks.bam.useSparkBAM","false")
 
 /* WES -bases-blocks*/
+//32MB
   ss.sql("""
-    CREATE TABLE IF NOT EXISTS reads_exome USING org.biodatageeks.datasources.BAM.CRAMDataSource OPTIONS(path '/tmp/fp16yq/data/exome/NA12878.*.cram', refPath 'hdfs://datalab/tmp/fp16yq/data/ref/Homo_sapiens_assembly18.fasta')""")
+    CREATE TABLE IF NOT EXISTS reads_exome_cram USING org.biodatageeks.datasources.BAM.CRAMDataSource OPTIONS(path '/tmp/fp16yq/data/exome/32MB/NA12878.*.cram', refPath 'hdfs://datalab/tmp/fp16yq/data/ref/Homo_sapiens_assembly18.fasta')""")
+
  spark.time{
- ss.sql(s"SELECT * FROM bdg_coverage('reads_exome','NA12878', 'blocks')").write.format("parquet").save("/tmp/fp16yq/data/wes_10_1.parquet")}
+ ss.sql(s"SELECT * FROM bdg_coverage('reads_exome_cram','NA12878', 'blocks')").write.format("parquet").save("/tmp/fp16yq/data/wes_5_3.parquet")}
+
+  ss.sql("""
+    CREATE TABLE IF NOT EXISTS reads_exome_cram USING org.biodatageeks.datasources.BAM.CRAMDataSource OPTIONS(path '/tmp/fp16yq/data/exome/NA12878.*.cram', refPath 'hdfs://datalab/tmp/fp16yq/data/ref/Homo_sapiens_assembly18.fasta')""")
+
+
+
+
+  ss.sql("""
+    CREATE TABLE IF NOT EXISTS reads_exome_bam USING org.biodatageeks.datasources.BAM.BAMDataSource OPTIONS(path '/tmp/fp16yq/data/exome/NA12878*.bam')""")
+
+
+ spark.time{
+ ss.sql(s"SELECT * FROM bdg_coverage('reads_exome_bam','NA12878', 'blocks')").write.format("parquet").save("/tmp/fp16yq/data/wes_bam_10_2.parquet")}
+
+
+/*WGS*/
+  ss.sql("""
+    CREATE TABLE IF NOT EXISTS reads_genome_cram USING org.biodatageeks.datasources.BAM.CRAMDataSource OPTIONS(path '/tmp/fp16yq/data/genome/NA12878.*.cram', refPath 'hdfs://datalab/tmp/fp16yq/data/ref/Homo_sapiens_assembly18.fasta')""")
+
+ spark.time{
+ ss.sql(s"SELECT * FROM bdg_coverage('reads_exome_cram','NA12878', 'blocks')").write.format("parquet").save("/tmp/fp16yq/data/wes_5_3.parquet")}
+
+ spark.time{
+ ss.sql(s"SELECT count(*) FROM bdg_coverage('reads_genome_cram','NA12878', 'blocks')").show}
+
 
 ```
 
