@@ -44,3 +44,6 @@ Konsekwencje zagregowanego formatu:
 * brak informacji o początkach/końcach odczytów
 * brak informacji o kolejności odczytów
 * jak zapisać delecje/insercje ? jako osobna kolumna 
+
+### Resources:
+[Pileup format docs](http://samtools.sourceforge.net/pileup.shtml)
