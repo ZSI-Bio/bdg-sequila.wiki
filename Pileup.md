@@ -7,6 +7,7 @@
 * [mpileup issue](https://github.com/samtools/samtools/issues/945)
 * [mpileup in variant calling pipeline](https://davetang.org/muse/2015/08/26/samtools-mpileup/)
 * [samtools, pileup paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2723002/)
+* [samtools, bcftools primer](http://biobits.org/samtools_primer.html)
 
 ```
 samtools mpileup --region 1:215906528-215906567 \
