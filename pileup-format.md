@@ -4,7 +4,7 @@ Może później służyć do identyfikacji wariantów oraz określenia genotypó
 
 UWAGA! przy liczeniu pileup należy podać sekwencję referencyjną identyczną jaka by≥a użyta do mapowania.
 
-### FORMAT SAMTOOLS:
+#### FORMAT samtools:
 ```
 1	215906535	G	21	,,A,.,,,.,,..,.,,,.,.	;6>;<6:93=<<9==3?2:=?
 1	215906536	T	17	,,,$,.,,,,..,.g.,.	?>?=7;@;??07:7;7?
@@ -23,10 +23,24 @@ UWAGA! przy liczeniu pileup należy podać sekwencję referencyjną identyczną
      * . zgodność na łancuchu fwd
      * , zgodność na łancuchu rev
      * A/T/G/C zmiana na łańcuchu fwd
-     * 1/t/g/c zmiana na łańcuchu rev
+     * a/t/g/c zmiana na łańcuchu rev
      * ^ start odczytu (a za nim phred mapping quality)
      * $ koniec odczytu
      * +liczba i sekwencja insercja po tej bazie, jej długość i sekwencja
      * -liczba delecja po tej bazie, jej długość
      * * delecja w tym miejscu
 1. Jakość identyfikacji baz
+
+#### proponowany format
+```
+1	215906535	G	21	G:20 A:1	
+1	215906536	T	17	T:17	
+1	215906537	G	19	G:16, g:1, a:1	
+1	215906538	G	19	G:10 A:9	
+```
+Konsekwencje zagregowanego formatu:
+* szybki dostęp do agregatów per baza
+* brak informacji o jakości baz
+* brak informacji o początkach/końcach odczytów
+* brak informacji o kolejności odczytów
+* jak zapisać delecje/insercje ? jako osobna kolumna 
