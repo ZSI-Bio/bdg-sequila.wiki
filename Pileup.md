@@ -8,7 +8,7 @@ S - soft clip (poczatek lub koniec odczytu), sekwencja jest w SEQ
 H - hard clip (poczatek lub koniec odczytu) sewkencja jest w SEQ
 
 przykłady:
-
+```
 63M 
 63 bazy dopasowane (UWAGA, w tym mogą być SNPy)
 dlugosc sekwencji: 63
@@ -20,7 +20,7 @@ dlugosc sekwencji: 3 + 1 + 3 + 5 = 12
 2S3M1I3M1D5M2S
 jw, tylko ze z przodu i na koncu jeszcze po 2 bazy sclipowany
 dlugosc sekwencji: 2 + 3 + 1 + 3 + 5 + 2 = 16
-
+```
 
 # Useful resources
 
