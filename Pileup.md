@@ -1,5 +1,14 @@
 # Analysis
 [BAM fields analysis](https://github.com/ZSI-Bio/bdg-sequila/wiki/bam-fields)
+
+# Implementations
+
+[samtools 1](https://davetang.org/muse/2015/08/26/samtools-mpileup/)
+[samtools 2](https://github.com/samtools/samtools/issues/945)
+ 
+[GATK](https://software.broadinstitute.org/gatk/documentation/tooldocs/4.0.0.0/org_broadinstitute_hellbender_tools_walkers_qc_Pileup.php)
+
+
 # Some benchmarks/baselines
 
 ```bash
