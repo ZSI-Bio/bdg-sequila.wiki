@@ -51,6 +51,23 @@ dlug sek wg CIGAR: 110
 dlug sek wg MD: 100
 ```
 
+# Reprezentacja zmian w CIGAR i MDTag:
+## SNP:
+* W CIGAR SNP jest "ukryty", jest określony jako dopasowanie (M)
+* W MD, mamy dokładną lokalizację SNP, ale podana jest baza z REF
+=> zeby poznać ALT baze gdzie wystąpił SNP trzeba zajrzeć pod określoną pozycję (znana z MD TAG) z SEQ
+
+## DEL:
+* W CIGAR mamy określoną długość delecji (xD)
+* W MD mamy informację o tym jakie referencyjne bazy "wypadły"
+=> nie ma potrzeby sięgania do SEQ.
+
+## INS:
+* w CIGAR mamy określoną długość insercji (xI)
+* W MD nie ma w ogóle insercji
+=> żeby poznac sekwencję INS musimy sięgnąć pod określone pozycje (znane z CIGAR) z SEQ
+
+
 
 
 # Useful resources
