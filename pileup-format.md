@@ -31,7 +31,7 @@ UWAGA! przy liczeniu pileup należy podać sekwencję referencyjną identyczną
      * * delecja w tym miejscu
 1. Jakość identyfikacji baz
 
-#### Proponowany format
+#### FORMAT bdg
 ```
 1	215906535	G	21	G:20 A:1	
 1	215906536	T	17	T:17	
