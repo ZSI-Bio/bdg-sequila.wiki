@@ -43,4 +43,5 @@ wc -l pileup.txt
 
 ### Pileup in literature:
 [Detection of complex indels](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-016-3449-9)
+
 *INDELseek was designed to identify complex indel(s) at single read level by examining each alignment as a whole. In contrast, mainstream NGS variant callers examined each reference position across multiple alignments (also known as “pileup”), losing the haplotype information in case of multiple differences compared to reference. Mainstream NGS read aligners (e.g. BWA-MEM) usually align complex indels as multiple mismatches, insertions and/or deletions (Concise Idiosyncratic Gapped Alignment Report (CIGAR) operations M, I and D, respectively) clustered within a short window of reference/read positions, which INDELseek was designed to detect. Since CIGAR operation M could represent either match or mismatch, it was first refined as operations = for match and X for mismatch. INDELseek considers each window fulfilling all of these criteria as a complex indel call: (1) containing at least two X, I and/or D operations that are at most l nucleotides away from each other; (2) length at least two nucleotides. *
