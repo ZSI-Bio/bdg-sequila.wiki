@@ -1,5 +1,6 @@
 # BAM fields
 ## CIGAR string:
+Niesie informacje o dopasowaniu odczytu do referencji.
 M - dopasowanie
 I - insercja w stosunku do referencji
 D - delecja w stosunku do referencji
@@ -21,6 +22,31 @@ dlugosc sekwencji: 3 + 1 + 3 + 5 = 12
 jw, tylko ze z przodu i na koncu jeszcze po 2 bazy sclipowany
 dlugosc sekwencji: 2 + 3 + 1 + 3 + 5 + 2 = 16
 ```
+## MD Tag:
+Niesie informacje o referencji, której nie przekazuje read seq. (W SEQ odczytu mamy ALT baze, ale nie mamy REF bazy na tym miejscu). Dotyczy *straty* informacji w stosunku do ref.
+Nie dotyczycy soft/hard clips.
+
+Przykłady:
+```
+MD: 10A5^AC6
+10 baz jak w REF, potem w REF jest A (w odczycie jest to co w SEQ), 5 baz jak w REF, delecja (^) o dlugosci 2 w REF było AC a w odczycie tego nie ma, 6 jak w referencji
+dlugosc sekwencji wg MD: 10 + 1 + 5 + 6 = 22
+```
+
+## CIGAR i MD Tag:
+```
+CIGAR: 100M
+MD: 50A49
+wg CIGAR 100 dopasowan do REF, w MD widzimy, ze jest SNP na na pozycji 51. W REF jest A a to co w odczycie, trzeba sprawdzic w SEQ.
+
+CIGAR: 50M10I50M
+MD: 100
+wg CIGAR mamy 50 baz dopasowanych, potem insercje o dlug. 10, potem znowu 50 dopasowan. W MD jest tylko 100 baz jak w REF. W MD NIE MA INSERCJI!
+dlug sek wg CIGAR: 110
+dlug sek wg MD: 100
+```
+
+
 
 # Useful resources
 
