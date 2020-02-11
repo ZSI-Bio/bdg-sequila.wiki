@@ -24,8 +24,8 @@ jw, tylko ze z przodu i na koncu jeszcze po 2 bazy sclipowany
 dlugosc sekwencji: 2 + 3 + 1 + 3 + 5 + 2 = 16
 ```
 ## MD Tag:
-Niesie informacje o referencji, której nie przekazuje read seq. (W SEQ odczytu mamy ALT baze, ale nie mamy REF bazy na tym miejscu). Dotyczy *straty* informacji w stosunku do ref.
-Nie dotyczycy soft/hard clips.
+* Niesie informacje o referencji, której nie przekazuje read seq. (W SEQ odczytu mamy ALT baze, ale nie mamy REF bazy na tym miejscu). Dotyczy *straty* informacji w stosunku do ref.
+* Nie dotyczycy soft/hard clips.
 
 Przykłady:
 ```
@@ -68,6 +68,9 @@ dlug sek wg MD: 100
 * W MD nie ma w ogóle insercji
 * => żeby poznac sekwencję INS musimy sięgnąć pod określone pozycje (znane z CIGAR) z SEQ
 
+# Wnioski
+Pileup można policzyć znając CIGAR, SEQ i REF, ale wymagałoby to weryfikacji zgodności baz SEQ/REF dla każdej przetwarzanej pozycji (przez to ze dopasowanie M, zawiera w sobie zarowno zgodnosci i niezgodnosc z REF).
+Jeśli skorzystamy z MD, możemy wyłapać gdzie są SNPy i sięgnać do SEQ tylko wtedy gdy jest to niezbędne: dla SNP i dla INS.
 
 
 
