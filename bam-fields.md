@@ -1,13 +1,14 @@
 # BAM fields
 ## CIGAR string:
 Niesie informacje o dopasowaniu odczytu do referencji.
+```
 M - dopasowanie
 I - insercja w stosunku do referencji
 D - delecja w stosunku do referencji
 N - pominięty kawałek
 S - soft clip (poczatek lub koniec odczytu), sekwencja jest w SEQ
 H - hard clip (poczatek lub koniec odczytu) sewkencja jest w SEQ
-
+```
 przykłady:
 ```
 CIGAR: 63M 
