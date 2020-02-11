@@ -32,7 +32,8 @@ UWAGA! przy liczeniu pileup należy podać sekwencję referencyjną identyczną
 1. Jakość identyfikacji baz
 
 
-#### FORMAT GATK
+#### FORMAT gatk
+##### wersja podstawowa
 
 ```
 1 215906528 G GGGGGGGGGGGGGGGGGGGGGG ;=?./:?>>;=7?@>>@A?==: 
