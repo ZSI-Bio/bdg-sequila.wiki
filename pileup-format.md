@@ -20,5 +20,13 @@ UWAGA! przy liczeniu pileup należy podać sekwencję referencyjną identyczną
 1. nukleotyd w referencji
 1. głębokość pokrycia na wskazanej pozycji
 1. zakodowana zgodność z REF
-     * . zgodność
+     * . zgodność na łancuchu fwd
+     * , zgodność na łancuchu rev
+     * A/T/G/C zmiana na łańcuchu fwd
+     * 1/t/g/c zmiana na łańcuchu rev
+     * ^ start odczytu (a za nim phred mapping quality)
+     * $ koniec odczytu
+     * +liczba i sekwencja insercja po tej bazie, jej długość i sekwencja
+     * -liczba delecja po tej bazie, jej długość
+     * * delecja w tym miejscu
 1. Jakość identyfikacji baz
