@@ -1,6 +1,7 @@
 # Pileup format danych:
 Pileup przekazuje informację o uliniowionych odczytach zagregowaną na poziomie pozycji z referencji.
 Może później służyć do identyfikacji wariantów oraz określenia genotypów.
+
 UWAGA! przy liczeniu pileup należy podać sekwencję referencyjną identyczną jaka by≥a użyta do mapowania.
 
 ### FORMAT SAMTOOLS:
@@ -14,9 +15,10 @@ UWAGA! przy liczeniu pileup należy podać sekwencję referencyjną identyczną
 1	215906565	C	17	,....,.........^].^F.	=428>6>==C>?=/?<>
 ```
 
-1. kolumna: nr chromosomu
+1. nr chromosomu
 1. numer pozycji na chromosomie
 1. nukleotyd w referencji
 1. głębokość pokrycia na wskazanej pozycji
 1. zakodowana zgodność z REF
+     * . zgodność
 1. Jakość identyfikacji baz
