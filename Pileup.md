@@ -1,5 +1,5 @@
 # Analysis
-[BAM fields description](bam fields)
+[bam fields](bam fields)
 # Some benchmarks/baselines
 
 ```bash
