@@ -82,8 +82,8 @@ Jeśli skorzystamy z MD, możemy wyłapać gdzie są SNPy i sięgnać do SEQ ty
 
 ### Useful resources
 
-[MD tags 1](http://zenfractal.com/2013/06/19/playing-with-matches/)
-[MD tags 2](https://github.com/vsbuffalo/devnotes/wiki/The-MD-Tag-in-BAM-Files)
-[MD tags 3](https://www.biostars.org/p/313278/)
-[0 in MD Tags](http://seqanswers.com/forums/showthread.php?t=8978)
+* [MD tags 1](http://zenfractal.com/2013/06/19/playing-with-matches/)
+* [MD tags 2](https://github.com/vsbuffalo/devnotes/wiki/The-MD-Tag-in-BAM-Files)
+* [MD tags 3](https://www.biostars.org/p/313278/)
+* [0 in MD Tags](http://seqanswers.com/forums/showthread.php?t=8978)
 
