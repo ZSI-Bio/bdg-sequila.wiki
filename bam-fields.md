@@ -28,6 +28,7 @@ dlugosc sekwencji: 2 + 3 + 1 + 3 + 5 + 2 = 16
 liczba - liczba zgodnych baz z referencja
 A/C/G/T - w REF znajduje sie wskazana baza (w odczycie co innego)
 ^ - delecja
+0 - separator miedzy del a snp
 ```
 * Niesie informacje o referencji, której nie przekazuje read seq. (W SEQ odczytu mamy ALT baze, ale nie mamy REF bazy na tym miejscu). Dotyczy *straty* informacji w stosunku do ref.
 * Nie dotyczycy soft/hard clips.
