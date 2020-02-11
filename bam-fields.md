@@ -24,13 +24,19 @@ jw, tylko ze z przodu i na koncu jeszcze po 2 bazy sclipowany
 dlugosc sekwencji: 2 + 3 + 1 + 3 + 5 + 2 = 16
 ```
 ## MD Tag:
+```
+liczba - liczba zgodnych baz z referencja
+A/C/G/T - w REF znajduje sie wskazana baza (w odczycie co innego)
+^ - delecja
+```
 * Niesie informacje o referencji, której nie przekazuje read seq. (W SEQ odczytu mamy ALT baze, ale nie mamy REF bazy na tym miejscu). Dotyczy *straty* informacji w stosunku do ref.
 * Nie dotyczycy soft/hard clips.
 
 Przykłady:
 ```
 MD: 10A5^AC6
-10 baz jak w REF, potem w REF jest A (w odczycie jest to co w SEQ), 5 baz jak w REF, delecja (^) o dlugosci 2 w REF było AC a w odczycie tego nie ma, 6 jak w referencji
+10 baz jak w REF, potem w REF jest A (w odczycie jest to co w SEQ), 5 baz jak w REF, 
+delecja (^) o dlugosci 2 w REF było AC a w odczycie tego nie ma, 6 jak w referencji
 dlugosc sekwencji wg MD: 10 + 1 + 5 + 6 = 22
 ```
 
