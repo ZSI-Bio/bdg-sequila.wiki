@@ -1,5 +1,6 @@
 # Analysis
-[BAM fields analysis](https://github.com/ZSI-Bio/bdg-sequila/wiki/bam-fields)
+[BAM fields description](https://github.com/ZSI-Bio/bdg-sequila/wiki/bam-fields)
+[Pileup formats comparison](https://github.com/ZSI-Bio/bdg-sequila/wiki/pileup-format)
 
 # Implementations
 
