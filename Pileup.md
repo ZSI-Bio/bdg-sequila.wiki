@@ -1,11 +1,11 @@
-# Analysis
-[BAM fields description](https://github.com/ZSI-Bio/bdg-sequila/wiki/bam-fields)
-[Pileup formats comparison](https://github.com/ZSI-Bio/bdg-sequila/wiki/pileup-format)
+## Analysis
+* [BAM fields description](https://github.com/ZSI-Bio/bdg-sequila/wiki/bam-fields)
+* [Pileup formats comparison](https://github.com/ZSI-Bio/bdg-sequila/wiki/pileup-format)
 
-# Implementations
+## State-of-the-art implementations
 
-[samtools 1](https://davetang.org/muse/2015/08/26/samtools-mpileup/)
-[samtools 2](https://github.com/samtools/samtools/issues/945)
+* [samtools 1](https://davetang.org/muse/2015/08/26/samtools-mpileup/)
+* [samtools 2](https://github.com/samtools/samtools/issues/945)
 
 ```
 samtools mpileup --region 1:215906528-215906567 \
@@ -13,8 +13,8 @@ samtools mpileup --region 1:215906528-215906567 \
 ```
  
 
-[GATK pileup docs](https://gatk.broadinstitute.org/hc/en-us/articles/360036711111-Pileup)
-[GATK](https://software.broadinstitute.org/gatk/documentation/tooldocs/4.0.0.0/org_broadinstitute_hellbender_tools_walkers_qc_Pileup.php)
+* [GATK pileup docs](https://gatk.broadinstitute.org/hc/en-us/articles/360036711111-Pileup)
+* [GATK](https://software.broadinstitute.org/gatk/documentation/tooldocs/4.0.0.0/org_broadinstitute_hellbender_tools_walkers_qc_Pileup.php)
 ```
 docker run --rm -it --entrypoint="java" -v $PWD:/data broadinstitute/picard -jar /usr/picard/picard.jar \
 CreateSequenceDictionary \
@@ -28,7 +28,7 @@ gatk Pileup \
 -O /data/pileup_gatk.pileup
 ```
 
-# Some benchmarks/baselines
+## Some benchmarks/baselines
 
 ```bash
 time samtools mpileup -B NA12878.chrom20.ILLUMINA.bwa.CEU.low_coverage.20121211.bam -o pileup.txt
