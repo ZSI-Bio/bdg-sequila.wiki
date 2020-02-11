@@ -1,5 +1,5 @@
 # Analysis
-[bam fields](bam fields)
+[BAM fields analysis](https://github.com/ZSI-Bio/bdg-sequila/wiki/bam-fields)
 # Some benchmarks/baselines
 
 ```bash
