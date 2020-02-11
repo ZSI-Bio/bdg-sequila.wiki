@@ -69,7 +69,7 @@ UWAGA! przy liczeniu pileup należy podać sekwencję referencyjną identyczną
 * Nie ma info o pokryciu 
 * Nie ma rozroznienia na kierunek łańcucha
 * Nie ma oznaczeń początku i końca odczytu
-* Jak oznaczane są INSERCJE??????
+* Jak oznaczane są INSERCJE?????? (--output-insert-length=true)
 
 (wydaje się, że GATK ma inne wartości domyślne niż samtools, inne są wyniki)
 
