@@ -1,4 +1,4 @@
-# Pileup format danych:
+# Pileup format danych
 Pileup przekazuje informację o uliniowionych odczytach zagregowaną na poziomie pozycji z referencji.
 Może później służyć do identyfikacji wariantów oraz określenia genotypów.
 
