@@ -115,11 +115,18 @@ bcftools zapisuje dane z pileup w formacie vcf lub bcf.
 
 Przykładowy potem VC moze wykryc warianty, nawet multi-allelic:
 ```
+# przykladowy wariant
 1  215906674       .       C       T,A     175.998 .       DP=21;VDB=0.0817567;SGB=-0.69168;MQSB=0.988813;MQ0F=0;AF1=1;AC1=2;DP4=0,0,15,4;MQ=53;FQ=-80.9864        GT:PL   1/1:209,54,0,197,30,194
-1       216209672       .       T       C,A     204.999 .       DP=28;VDB=0.402344;SGB=-0.692352;MQSB=0.566555;MQ0F=0;AF1=1;AC1=2;DP4=0,0,12,9;MQ=49;FQ=-86.9865        GT:PL   1/1:238,60,0,239,48,236
-1       216298635       .       T       C,A     208.999 .       DP=33;VDB=0.993653;SGB=-0.693054;MQSB=0.899334;MQ0F=0;AF1=1;AC1=2;DP4=0,0,13,15;MQ=50;FQ=-107.987       GT:PL   1/1:242,81,0,234,59,231
-1       216306145       .       A       G,T     220.999 .       DP=24;VDB=0.240625;SGB=-0.692717;MQSB=0.894396;MQ0F=0;AF1=1;AC1=2;DP4=0,0,9,14;MQ=50;FQ=-92.9865        GT:PL   1/1:254,66,0,253,52,250
-1       216389391       .       T       C,A     221.999 .       DP=30;VDB=0.317537;SGB=-0.692717;MQSB=0.563599;MQ0F=0;AF1=1;AC1=2;DP4=0,0,14,9;MQ=55;FQ=-92.9865        GT:PL   1/1:255,66,0,255,46,252
+
+# przykladowy fragment pileup'u (liczonego przez bcftools) dla tych koordynat. 
+# są dwie ALT bases  (A,T)
+# nie widze wyliczenia licznosci dla A i T, tylko licznosc non-ref base.
+1        215906674  .       C       T,A,<*> 0       .       DP=21;I16=0,0,15,4,0,0,479,12575,0,0,964,52686,0,0,252,4022;QS=0,0.943633,0.0563674,0;VDB=0.0817567;SGB=-0.69168;MQSB=0.988813;MQ0F=0   PL      209,54,0,197,30,194,209,54,197,209
+
+# przykładowy fragment pileupu (liczonego przez samtools) dla tych koordynat
+# tez widac dwie ALT bases (A, T), tutaj mozemy sobie policzyc licznosc wystapien
+1  215906674  C       19      TATttTTTTTTTtTtTTTT     0<3<>6>?<:?>.7=7??<
+
 ```
 
 
