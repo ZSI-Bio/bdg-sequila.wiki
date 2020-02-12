@@ -3,6 +3,7 @@
 * [Pileup formats comparison](https://github.com/ZSI-Bio/bdg-sequila/wiki/pileup-format)
 
 ## State-of-the-art implementations
+#### Samtools
 * [samtools mpileup documentation](http://www.htslib.org/doc/samtools-mpileup.html)
 * [mpileup issue](https://github.com/samtools/samtools/issues/945)
 * [mpileup in variant calling pipeline](https://davetang.org/muse/2015/08/26/samtools-mpileup/)
@@ -14,7 +15,7 @@ samtools mpileup --region 1:215906528-215906567 \
 --fasta-ref human_g1k_v37.fasta NA12891_CEU_sample.bam
 ```
  
-
+#### GATK
 * [GATK pileup documentation](https://gatk.broadinstitute.org/hc/en-us/articles/360036711111-Pileup)
 ```
 docker run --rm -it --entrypoint="java" -v $PWD:/data broadinstitute/picard -jar /usr/picard/picard.jar \
@@ -28,6 +29,10 @@ gatk Pileup \
 -I /data/NA12891_CEU_sample.bam \
 -O /data/pileup_gatk.pileup
 ```
+
+#### Sambamba
+Sambamba korzysta z implementacji samtools - dzieli BAM na kawałki i przekazuje je do samtools mpileup.
+* [Sambamba documentation](https://github.com/biod/sambamba/wiki/%5Bsambamba-mpileup%5D-documentation)
 
 ## Some benchmarks/baselines
 
