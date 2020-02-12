@@ -115,7 +115,7 @@ bcftools zapisuje dane z pileup w formacie vcf lub bcf.
 
 Przykładowy potem VC moze wykryc warianty, nawet multi-allelic:
 ```
-# przykladowy wariant
+# przykladowy wariant multialleliczny
 1  215906674       .       C       T,A     175.998 .       DP=21;VDB=0.0817567;SGB=-0.69168;MQSB=0.988813;MQ0F=0;AF1=1;AC1=2;DP4=0,0,15,4;MQ=53;FQ=-80.9864        GT:PL   1/1:209,54,0,197,30,194
 
 # przykladowy fragment pileup'u (liczonego przez bcftools) dla tych koordynat. 
