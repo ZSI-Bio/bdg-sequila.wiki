@@ -2,6 +2,7 @@
 * [BAM fields description](https://github.com/ZSI-Bio/bdg-sequila/wiki/bam-fields)
 * [Pileup formats comparison](https://github.com/ZSI-Bio/bdg-sequila/wiki/pileup-format)
 * [Pileup potential applications](https://github.com/ZSI-Bio/bdg-sequila/wiki/pileup-applications)
+* [Pileup in literature](https://github.com/ZSI-Bio/bdg-sequila/wiki/pileup-in-literature)
 
 ## State-of-the-art implementations
 #### Samtools
